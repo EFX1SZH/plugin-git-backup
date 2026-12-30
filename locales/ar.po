@@ -97,5 +97,5 @@ msgstr "هذه الملفات غير موجودة في المستودع: %{files
 msgid "HTTP proxy"
 msgstr "وكيل HTTP"
 
-msgid "Optional proxy URL for HTTP(S) Git requests, for example http://proxy.example.com:8080."
-msgstr "عنوان URL اختياري للوكيل لطلبات Git عبر HTTP(S)، مثل http://proxy.example.com:8080."
+msgid "Optional proxy URL for HTTP(S) Git requests, for example http://proxy.example.com:8080. Use only a trusted proxy. Do not include a username or password: this field is not secret."
+msgstr "عنوان URL اختياري للوكيل لطلبات Git عبر HTTP(S)، مثل http://proxy.example.com:8080. استخدم وكيلًا موثوقًا فقط. لا تُدرج اسم مستخدم أو كلمة مرور: هذا الحقل غير سري."

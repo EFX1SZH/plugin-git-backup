@@ -262,7 +262,7 @@
         "key": "http_proxy",
         "type": "text",
         "display_name": "HTTP proxy",
-        "help_text": "Optional proxy URL for HTTP(S) Git requests, for example http://proxy.example.com:8080."
+        "help_text": "Optional proxy URL for HTTP(S) Git requests, for example http://proxy.example.com:8080. Use only a trusted proxy. Do not include a username or password: this field is not secret."
       },
       {
         "key": "backup_on_change",

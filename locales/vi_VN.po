@@ -97,5 +97,5 @@ msgstr "Các tệp này không có trong kho: %{files}"
 msgid "HTTP proxy"
 msgstr "Proxy HTTP"
 
-msgid "Optional proxy URL for HTTP(S) Git requests, for example http://proxy.example.com:8080."
-msgstr "URL proxy tùy chọn cho các yêu cầu Git qua HTTP(S), ví dụ http://proxy.example.com:8080."
+msgid "Optional proxy URL for HTTP(S) Git requests, for example http://proxy.example.com:8080. Use only a trusted proxy. Do not include a username or password: this field is not secret."
+msgstr "URL proxy tùy chọn cho các yêu cầu Git qua HTTP(S), ví dụ http://proxy.example.com:8080. Chỉ sử dụng proxy đáng tin cậy. Không đưa tên người dùng hoặc mật khẩu vào: trường này không phải là thông tin bí mật."

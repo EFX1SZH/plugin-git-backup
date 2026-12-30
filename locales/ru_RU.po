@@ -97,5 +97,5 @@ msgstr "Этих файлов нет в репозитории: %{files}"
 msgid "HTTP proxy"
 msgstr "HTTP-прокси"
 
-msgid "Optional proxy URL for HTTP(S) Git requests, for example http://proxy.example.com:8080."
-msgstr "Необязательный URL прокси для запросов Git по HTTP(S), например http://proxy.example.com:8080."
+msgid "Optional proxy URL for HTTP(S) Git requests, for example http://proxy.example.com:8080. Use only a trusted proxy. Do not include a username or password: this field is not secret."
+msgstr "Необязательный URL прокси для запросов Git по HTTP(S), например http://proxy.example.com:8080. Используйте только доверенный прокси. Не указывайте имя пользователя и пароль: это поле не является секретным."
