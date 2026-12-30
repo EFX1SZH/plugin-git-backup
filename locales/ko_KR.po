@@ -93,3 +93,9 @@ msgstr "Git 백업에서 제외된 파일"
 
 msgid "These files are not in the repository: %{files}"
 msgstr "다음 파일은 저장소에 없습니다: %{files}"
+
+msgid "HTTP proxy"
+msgstr "HTTP 프록시"
+
+msgid "Optional proxy URL for HTTP(S) Git requests, for example http://proxy.example.com:8080."
+msgstr "HTTP(S) Git 요청에 사용할 선택적 프록시 URL입니다. 예: http://proxy.example.com:8080."

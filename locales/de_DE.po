@@ -93,3 +93,9 @@ msgstr "Dateien nicht im Git-Backup"
 
 msgid "These files are not in the repository: %{files}"
 msgstr "Diese Dateien sind nicht im Repository: %{files}"
+
+msgid "HTTP proxy"
+msgstr "HTTP-Proxy"
+
+msgid "Optional proxy URL for HTTP(S) Git requests, for example http://proxy.example.com:8080."
+msgstr "Optionale Proxy-URL für Git-Anfragen über HTTP(S), zum Beispiel http://proxy.example.com:8080."

@@ -48,7 +48,7 @@ func TestFormMatchesTheCode(t *testing.T) {
 	m := readManifest(t)
 	defaults := map[string]any{
 		settings.KeyURL: nil, settings.KeyBranch: settings.DefaultBranch, settings.KeyFolder: settings.DefaultFolder,
-		settings.KeyUsername: nil, settings.KeyToken: nil, settings.KeyPrivateKey: nil, settings.KeyPassphrase: nil,
+		settings.KeyUsername: nil, settings.KeyToken: nil, settings.KeyHTTPProxy: nil, settings.KeyPrivateKey: nil, settings.KeyPassphrase: nil,
 		settings.KeyHostKeys: nil, settings.KeyCA: nil, settings.KeyOnChange: true, settings.KeySchedule: settings.DefaultSchedule,
 		settings.KeyAuthorName: settings.DefaultAuthorName, settings.KeyAuthorEmail: settings.DefaultAuthorEmail,
 	}

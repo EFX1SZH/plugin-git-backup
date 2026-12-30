@@ -36,7 +36,7 @@ func TestParseDefaults(t *testing.T) {
 		t.Fatal(err)
 	}
 	if s.URL != "https://git.example.com/ops/conf.git" || s.SSH || s.User != "git" || s.Branch != "main" || s.Folder != "nginx" ||
-		!s.OnChange || s.Schedule != DefaultSchedule || s.AuthorName != DefaultAuthorName || s.AuthorEmail != DefaultAuthorEmail {
+		s.HTTPProxy != "" || !s.OnChange || s.Schedule != DefaultSchedule || s.AuthorName != DefaultAuthorName || s.AuthorEmail != DefaultAuthorEmail {
 		t.Fatalf("settings = %+v", s)
 	}
 }
@@ -80,12 +80,28 @@ func TestParseRejectsBadValues(t *testing.T) {
 		{KeyFolder, `a\b`}, {KeyFolder, "a/.git/b"}, {KeyFolder, "{node}"},
 		{KeyUsername, "a:b"},
 		{KeyCA, "not a certificate"},
+		{KeyHTTPProxy, "not-a-url"},
+		{KeyHTTPProxy, "socks5://proxy.example.com:1080"},
+		{KeyHTTPProxy, "http://proxy.example.com/path"},
 		{KeySchedule, "hourly"}, {KeySchedule, "@every 5s"}, {KeySchedule, "@every soon"}, {KeySchedule, "* * * *"}, {KeySchedule, "* * * * $"},
 		{KeyAuthorName, "a <b>"}, {KeyAuthorEmail, "a b"},
 		{KeyOnChange, "maybe"}, {KeyToken, 5}, {KeyToken, strings.Repeat("x", 70000)},
 	} {
 		_, err := Parse(map[string]any{KeyURL: https, c.field: c.value})
 		t.Run(fmt.Sprintf("%s=%.20v", c.field, c.value), func(t *testing.T) { expectField(t, err, c.field) })
+	}
+}
+
+func TestHTTPProxy(t *testing.T) {
+	s, err := Parse(map[string]any{
+		KeyURL:       "https://git.example.com/a.git",
+		KeyHTTPProxy: "http://user:pass@proxy.example.com:8080",
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if s.HTTPProxy != "http://user:pass@proxy.example.com:8080" {
+		t.Fatalf("proxy = %q", s.HTTPProxy)
 	}
 }
 
@@ -144,11 +160,15 @@ func TestPrivateKey(t *testing.T) {
 }
 
 func TestScrub(t *testing.T) {
-	s, err := Parse(map[string]any{KeyURL: "https://git.example.com/a.git", KeyToken: "a+b/secret"})
+	s, err := Parse(map[string]any{
+		KeyURL:       "https://git.example.com/a.git",
+		KeyToken:     "a+b/secret",
+		KeyHTTPProxy: "http://user:pr+xy@proxy.example.com:8080",
+	})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := s.Scrub("x a+b/secret y a%2Bb%2Fsecret"); got != "x *** y ***" {
+	if got := s.Scrub("x a+b/secret y a%2Bb%2Fsecret z pr+xy w pr%2Bxy"); got != "x *** y *** z *** w ***" {
 		t.Fatalf("scrubbed = %q", got)
 	}
 }

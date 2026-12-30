@@ -259,6 +259,12 @@
         "help_text": "Only for a server with a certificate of a private authority, in PEM format."
       },
       {
+        "key": "http_proxy",
+        "type": "text",
+        "display_name": "HTTP proxy",
+        "help_text": "Optional proxy URL for HTTP(S) Git requests, for example http://proxy.example.com:8080."
+      },
+      {
         "key": "backup_on_change",
         "type": "bool",
         "display_name": "Back up after changes",
