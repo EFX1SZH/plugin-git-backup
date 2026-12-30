@@ -93,15 +93,29 @@ func TestParseRejectsBadValues(t *testing.T) {
 }
 
 func TestHTTPProxy(t *testing.T) {
-	s, err := Parse(map[string]any{
-		KeyURL:       "https://git.example.com/a.git",
-		KeyHTTPProxy: "http://user:pass@proxy.example.com:8080",
-	})
-	if err != nil {
-		t.Fatal(err)
+	for input, want := range map[string]string{
+		"http://proxy.example.com:8080":  "http://proxy.example.com:8080",
+		"https://proxy.example.com:443/": "https://proxy.example.com:443",
+	} {
+		s, err := Parse(map[string]any{KeyURL: "https://git.example.com/a.git", KeyHTTPProxy: input})
+		if err != nil || s.HTTPProxy != want {
+			t.Errorf("proxy %q = %q, %v; want %q", input, s.HTTPProxy, err, want)
+		}
 	}
-	if s.HTTPProxy != "http://user:pass@proxy.example.com:8080" {
-		t.Fatalf("proxy = %q", s.HTTPProxy)
+	for _, input := range []string{
+		"http://user@proxy.example.com:8080",
+		"http://user:secret@proxy.example.com:8080",
+		"https://user:secret%20value@proxy.example.com:443",
+		"http://:secret@proxy.example.com:8080",
+		"http://@proxy.example.com:8080",
+	} {
+		for _, repository := range []string{"", "https://git.example.com/a.git"} {
+			_, err := Parse(map[string]any{KeyURL: repository, KeyHTTPProxy: input})
+			expectField(t, err, KeyHTTPProxy)
+			if strings.Contains(err.Error(), "secret") || strings.Contains(err.Error(), input) {
+				t.Errorf("error repeats proxy credentials: %v", err)
+			}
+		}
 	}
 }
 
@@ -161,14 +175,13 @@ func TestPrivateKey(t *testing.T) {
 
 func TestScrub(t *testing.T) {
 	s, err := Parse(map[string]any{
-		KeyURL:       "https://git.example.com/a.git",
-		KeyToken:     "a+b/secret",
-		KeyHTTPProxy: "http://user:pr+xy@proxy.example.com:8080",
+		KeyURL:   "https://git.example.com/a.git",
+		KeyToken: "a+b/secret",
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := s.Scrub("x a+b/secret y a%2Bb%2Fsecret z pr+xy w pr%2Bxy"); got != "x *** y *** z *** w ***" {
+	if got := s.Scrub("x a+b/secret y a%2Bb%2Fsecret"); got != "x *** y ***" {
 		t.Fatalf("scrubbed = %q", got)
 	}
 }

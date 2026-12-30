@@ -120,7 +120,7 @@ container that is the container id unless you set a host name, so set one
 | SSH key passphrase | `ssh_passphrase` | | Only for an encrypted key. |
 | SSH host key | `ssh_known_hosts` | | See [The SSH host key](#the-ssh-host-key). |
 | CA certificate (HTTPS) | `ca_certificate` | | Trusted in addition to those of the system. |
-| HTTP proxy | `http_proxy` | | Optional proxy URL for HTTP(S) Git requests, for example `http://proxy.example.com:8080`. Use only a trusted proxy. Do not include a username or password: this field is not secret. |
+| HTTP proxy | `http_proxy` | | Optional proxy URL for HTTP(S) Git requests, for example `http://proxy.example.com:8080`. Use only a trusted proxy. Usernames and passwords in proxy URLs are rejected. |
 | Back up after changes | `backup_on_change` | on | Also covers nginx reloads. |
 | Schedule | `schedule` | `0 * * * *` | Five field cron expression or `@every <duration>`, at least one minute. Empty turns it off. |
 | Commit author name | `author_name` | `Nginx UI` | |

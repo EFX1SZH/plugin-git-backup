@@ -143,9 +143,6 @@ func Parse(values map[string]any) (Settings, error) {
 			return Settings{}, err
 		}
 		s.HTTPProxy = proxyURL.String()
-		if password, ok := proxyURL.User.Password(); ok && password != "" {
-			s.secrets = append(s.secrets, password)
-		}
 	}
 	if s.URL == "" {
 		return s, nil
@@ -267,6 +264,9 @@ func checkHTTPProxy(text string) (*url.URL, error) {
 	u, err := url.Parse(text)
 	if err != nil || u.Hostname() == "" {
 		return nil, sdk.InvalidConfig(KeyHTTPProxy, "Enter a proxy URL such as http://proxy.example.com:8080.")
+	}
+	if u.User != nil {
+		return nil, sdk.InvalidConfig(KeyHTTPProxy, "The proxy URL must not contain a username or password.")
 	}
 	if u.Scheme != "http" && u.Scheme != "https" {
 		return nil, sdk.InvalidConfig(KeyHTTPProxy, "Only http:// and https:// proxy addresses are supported.")
