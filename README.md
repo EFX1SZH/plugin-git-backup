@@ -139,7 +139,7 @@ setting does not apply to SSH connections.
 | Permission | Why it is needed |
 | --- | --- |
 | `nginx.config.read` | To read the configuration files. |
-| `network` | To connect to the Git server you enter. The plugin contacts nothing else. |
+| `network` | To connect to the Git server you enter, through your proxy if you set one. The plugin contacts nothing else. |
 | `cron` | To run on the schedule you set. |
 | `notify` | To tell you about failures, recoveries and files that are left out. |
 
