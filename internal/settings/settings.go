@@ -143,6 +143,7 @@ func Parse(values map[string]any) (Settings, error) {
 			return Settings{}, err
 		}
 		s.HTTPProxy = proxyURL.String()
+		s.secrets = append(s.secrets, s.HTTPProxy)
 	}
 	if s.URL == "" {
 		return s, nil

@@ -97,7 +97,7 @@ func (c *Conn) auth(ctx context.Context) (transport.AuthMethod, error) {
 func (c *Conn) forget() { c.hostKey = nil }
 
 func (c *Conn) proxyOptions() transport.ProxyOptions {
-	if c.settings.HTTPProxy == "" {
+	if c.settings.SSH || c.settings.HTTPProxy == "" {
 		return transport.ProxyOptions{}
 	}
 	return transport.ProxyOptions{URL: c.settings.HTTPProxy}

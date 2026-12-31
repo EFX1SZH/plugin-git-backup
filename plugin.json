@@ -226,7 +226,8 @@
         "help_text": "Needs write access to the contents of this one repository, nothing more.",
         "bound_to": [
           "repository_url",
-          "ca_certificate"
+          "ca_certificate",
+          "http_proxy"
         ]
       },
       {
@@ -260,9 +261,12 @@
       },
       {
         "key": "http_proxy",
-        "type": "text",
+        "type": "secret",
         "display_name": "HTTP proxy",
-        "help_text": "Optional proxy URL for HTTP(S) Git requests, for example http://proxy.example.com:8080. Use only a trusted proxy. Do not include a username or password: this field is not secret."
+        "help_text": "Optional proxy URL for HTTP(S) Git requests, for example http://proxy.example.com:8080. Use only a trusted proxy. Proxy authentication is not supported.",
+        "bound_to": [
+          "repository_url"
+        ]
       },
       {
         "key": "backup_on_change",

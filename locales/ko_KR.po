@@ -97,5 +97,5 @@ msgstr "다음 파일은 저장소에 없습니다: %{files}"
 msgid "HTTP proxy"
 msgstr "HTTP 프록시"
 
-msgid "Optional proxy URL for HTTP(S) Git requests, for example http://proxy.example.com:8080. Use only a trusted proxy. Do not include a username or password: this field is not secret."
-msgstr "HTTP(S) Git 요청에 사용할 선택적 프록시 URL입니다. 예: http://proxy.example.com:8080. 신뢰할 수 있는 프록시만 사용하세요. 이 필드는 비밀 정보로 취급되지 않으므로 사용자 이름이나 비밀번호를 포함하지 마세요."
+msgid "Optional proxy URL for HTTP(S) Git requests, for example http://proxy.example.com:8080. Use only a trusted proxy. Proxy authentication is not supported."
+msgstr "HTTP(S) Git 요청에 사용할 선택적 프록시 URL입니다. 예: http://proxy.example.com:8080. 신뢰할 수 있는 프록시만 사용하세요. 프록시 인증은 지원되지 않습니다."

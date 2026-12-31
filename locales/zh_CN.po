@@ -97,5 +97,5 @@ msgstr "以下文件不在仓库中：%{files}"
 msgid "HTTP proxy"
 msgstr "HTTP 代理"
 
-msgid "Optional proxy URL for HTTP(S) Git requests, for example http://proxy.example.com:8080. Use only a trusted proxy. Do not include a username or password: this field is not secret."
-msgstr "用于 HTTP(S) Git 请求的代理地址，选填，例如 http://proxy.example.com:8080。请仅使用可信的代理。不要填写用户名或密码：此字段不会作为密文保存。"
+msgid "Optional proxy URL for HTTP(S) Git requests, for example http://proxy.example.com:8080. Use only a trusted proxy. Proxy authentication is not supported."
+msgstr "用于 HTTP(S) Git 请求的代理地址，选填，例如 http://proxy.example.com:8080。请仅使用可信的代理。不支持代理身份验证。"

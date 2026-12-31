@@ -175,13 +175,14 @@ func TestPrivateKey(t *testing.T) {
 
 func TestScrub(t *testing.T) {
 	s, err := Parse(map[string]any{
-		KeyURL:   "https://git.example.com/a.git",
-		KeyToken: "a+b/secret",
+		KeyURL:       "https://git.example.com/a.git",
+		KeyToken:     "a+b/secret",
+		KeyHTTPProxy: "http://proxy.example.com:8080",
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := s.Scrub("x a+b/secret y a%2Bb%2Fsecret"); got != "x *** y ***" {
+	if got := s.Scrub("x a+b/secret y a%2Bb%2Fsecret z http://proxy.example.com:8080"); got != "x *** y *** z ***" {
 		t.Fatalf("scrubbed = %q", got)
 	}
 }

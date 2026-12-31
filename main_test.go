@@ -64,6 +64,16 @@ func TestFormMatchesTheCode(t *testing.T) {
 		if field.Type == "secret" && len(field.BoundTo) == 0 {
 			t.Errorf("the secret %s is bound to nothing", field.Key)
 		}
+		switch field.Key {
+		case settings.KeyHTTPProxy:
+			if field.Type != "secret" || !slices.Contains(field.BoundTo, settings.KeyURL) {
+				t.Error("the HTTP proxy must be a secret bound to the repository URL")
+			}
+		case settings.KeyToken:
+			if !slices.Contains(field.BoundTo, settings.KeyHTTPProxy) {
+				t.Error("the token must be bound to the HTTP proxy")
+			}
+		}
 	}
 	if !slices.Equal(m.Events, changeEvents) {
 		t.Errorf("events = %v, the code handles %v", m.Events, changeEvents)
